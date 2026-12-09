@@ -15,6 +15,7 @@
   background-color: variables.$color-brand-primary;
 
   &__logo {
+    position: relative;
     padding: 0;
 
     @media (min-width: variables.$breakpoint-md) {
@@ -28,6 +29,47 @@
       @media (min-width: variables.$breakpoint-md) {
         width: 280px;
       }
+    }
+  }
+
+  &__holiday-decoration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &__santa-hat {
+    position: absolute;
+    top: -5px;
+    right: 12%;
+    width: 38px;
+    height: auto;
+    transform: rotate(12deg);
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 35%));
+  }
+
+  &__snowflake {
+    position: absolute;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 50%);
+
+    &--one {
+      top: 2px;
+      left: 36%;
+      font-size: 11px;
+    }
+
+    &--two {
+      top: 17px;
+      right: 4%;
+      font-size: 9px;
+    }
+
+    &--three {
+      bottom: 1px;
+      left: 70%;
+      font-size: 8px;
     }
   }
 }
