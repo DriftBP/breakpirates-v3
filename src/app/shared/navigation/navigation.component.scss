@@ -15,14 +15,20 @@
   background-color: variables.$color-brand-primary;
 
   &__logo {
-    position: relative;
     padding: 0;
 
     @media (min-width: variables.$breakpoint-md) {
       padding: 5px 0;
     }
 
+    &-artwork {
+      position: relative;
+      display: block;
+      line-height: 0;
+    }
+
     &-image {
+      display: block;
       width: 200px;
       height: auto;
 
@@ -40,9 +46,9 @@
 
   &__santa-hat {
     position: absolute;
-    top: -5px;
+    top: -12%;
     right: 12%;
-    width: 38px;
+    width: 14%;
     height: auto;
     transform: rotate(12deg);
     filter: drop-shadow(0 1px 1px rgb(0 0 0 / 35%));
@@ -55,21 +61,35 @@
     text-shadow: 0 1px 2px rgb(0 0 0 / 50%);
 
     &--one {
-      top: 2px;
+      top: 6%;
       left: 36%;
-      font-size: 11px;
+      font-size: 8px;
     }
 
     &--two {
-      top: 17px;
+      top: 52%;
       right: 4%;
-      font-size: 9px;
+      font-size: 7px;
     }
 
     &--three {
-      bottom: 1px;
+      bottom: 3%;
       left: 70%;
-      font-size: 8px;
+      font-size: 6px;
+    }
+
+    @media (min-width: variables.$breakpoint-md) {
+      &--one {
+        font-size: 11px;
+      }
+
+      &--two {
+        font-size: 9px;
+      }
+
+      &--three {
+        font-size: 8px;
+      }
     }
   }
 }

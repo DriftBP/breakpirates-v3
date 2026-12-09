@@ -3,22 +3,24 @@
   <div class="container-fluid">
     <!-- Brand and toggle get grouped for better mobile display -->
     <a class="navigation__logo navbar-brand" routerLink="/radio">
-      <img
-        class="navigation__logo-image"
-        [ngSrc]="assetRoot + 'bp-head.jpg'"
-        width="354"
-        height="57"
-        alt="Break Pirates"
-        priority />
-      <span class="navigation__holiday-decoration" aria-hidden="true">
-        <svg class="navigation__santa-hat" viewBox="0 0 42 32">
-          <path d="M5 23C9 12 16 6 28 3c-1 8 1 14 8 18l-3 5H8z" fill="#d92735" />
-          <path d="M4 23c8 2 21 3 33-2l3 5c-10 5-27 4-36 1z" fill="#fff" />
-          <circle cx="29" cy="4" r="4" fill="#fff" />
-        </svg>
-        <span class="navigation__snowflake navigation__snowflake--one">❄</span>
-        <span class="navigation__snowflake navigation__snowflake--two">❄</span>
-        <span class="navigation__snowflake navigation__snowflake--three">❄</span>
+      <span class="navigation__logo-artwork">
+        <img
+          class="navigation__logo-image"
+          [ngSrc]="assetRoot + 'bp-head.jpg'"
+          width="354"
+          height="57"
+          alt="Break Pirates"
+          priority />
+        <span class="navigation__holiday-decoration" aria-hidden="true">
+          <svg class="navigation__santa-hat" viewBox="0 0 42 32">
+            <path d="M5 23C9 12 16 6 28 3c-1 8 1 14 8 18l-3 5H8z" fill="#d92735" />
+            <path d="M4 23c8 2 21 3 33-2l3 5c-10 5-27 4-36 1z" fill="#fff" />
+            <circle cx="29" cy="4" r="4" fill="#fff" />
+          </svg>
+          <span class="navigation__snowflake navigation__snowflake--one">❄</span>
+          <span class="navigation__snowflake navigation__snowflake--two">❄</span>
+          <span class="navigation__snowflake navigation__snowflake--three">❄</span>
+        </span>
       </span>
     </a>
     <button
