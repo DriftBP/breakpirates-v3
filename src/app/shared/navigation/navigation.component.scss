@@ -21,12 +21,74 @@
       padding: 5px 0;
     }
 
+    &-artwork {
+      position: relative;
+      display: block;
+      line-height: 0;
+    }
+
     &-image {
+      display: block;
       width: 200px;
       height: auto;
 
       @media (min-width: variables.$breakpoint-md) {
         width: 280px;
+      }
+    }
+  }
+
+  &__holiday-decoration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &__santa-hat {
+    position: absolute;
+    top: -12%;
+    right: 12%;
+    width: 14%;
+    height: auto;
+    transform: rotate(12deg);
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 35%));
+  }
+
+  &__snowflake {
+    position: absolute;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 50%);
+
+    &--one {
+      top: 6%;
+      left: 36%;
+      font-size: 8px;
+    }
+
+    &--two {
+      top: 52%;
+      right: 4%;
+      font-size: 7px;
+    }
+
+    &--three {
+      bottom: 3%;
+      left: 70%;
+      font-size: 6px;
+    }
+
+    @media (min-width: variables.$breakpoint-md) {
+      &--one {
+        font-size: 11px;
+      }
+
+      &--two {
+        font-size: 9px;
+      }
+
+      &--three {
+        font-size: 8px;
       }
     }
   }
