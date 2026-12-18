@@ -126,6 +126,7 @@ export default class RosterComponent implements OnInit {
     'Lien',
     'Louise Plus One',
     // M
+    'Mastersafe',
     'Maxx Vinyl',
     'Moving Fusion',
     'Mr Wizzard',
