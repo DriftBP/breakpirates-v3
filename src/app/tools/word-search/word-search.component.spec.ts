@@ -44,7 +44,7 @@ describe('WordSearchComponent', () => {
     const activeLabels = [...(component as unknown as { activeLabels: string[] }).activeLabels];
     expect(fixture.nativeElement.textContent).not.toContain(activeLabels[0]);
 
-    component.giveUp();
+    fixture.nativeElement.querySelector('.word-search__give-up').click();
     fixture.detectChanges();
 
     expect(component.revealedLabels).toEqual(activeLabels);

@@ -29,7 +29,7 @@
 
     <div class="word-search__actions">
       <button class="btn btn-outline-secondary" type="button" (click)="newPuzzle()">New puzzle</button>
-      <button class="btn btn-outline-primary" type="button" [disabled]="gaveUp" (click)="giveUp()">Give up</button>
+      <button class="btn btn-outline-primary word-search__give-up" type="button" [disabled]="gaveUp" (click)="giveUp()">Give up</button>
     </div>
 
     @if (revealedLabels.length > 0) {
