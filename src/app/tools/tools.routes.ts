@@ -12,4 +12,5 @@ export const routes: Routes = [
   { path: '808', loadComponent: () => import('./808/808.component') },
   { path: 'mpc', loadComponent: () => import('./mpc/mpc.component') },
   { path: 'synth', loadComponent: () => import('./synth/synth.component') },
+  { path: 'word-search', loadComponent: () => import('./word-search/word-search.component') },
 ];

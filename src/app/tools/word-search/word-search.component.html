@@ -1,0 +1,46 @@
+<main class="word-search">
+  <header class="word-search__header">
+    <h1>Hardcore &amp; Jungle Label Word Search</h1>
+    <p>Find <strong>{{ labelCount }} hidden labels</strong> from the '90s. Labels may read in any direction; spaces are omitted.</p>
+  </header>
+
+  <section class="word-search__game" aria-label="Interactive word search">
+    <div class="word-search__progress" aria-live="polite">
+      <p class="word-search__count">{{ foundCount }} / {{ labelCount }} found</p>
+      <p class="word-search__status">{{ statusMessage }}</p>
+    </div>
+
+    <div class="word-search__grid" role="group" aria-label="Letter grid">
+      @for (row of grid; track $index; let rowIndex = $index) {
+        @for (letter of row; track $index; let columnIndex = $index) {
+          <button
+            class="word-search__cell"
+            [class.word-search__cell--selected]="isSelected(rowIndex, columnIndex)"
+            [class.word-search__cell--found]="isFound(rowIndex, columnIndex)"
+            [attr.aria-label]="'Letter ' + letter + ', row ' + (rowIndex + 1) + ', column ' + (columnIndex + 1)"
+            [attr.aria-pressed]="isSelected(rowIndex, columnIndex) || isFound(rowIndex, columnIndex)"
+            type="button"
+            (click)="selectLetter(rowIndex, columnIndex)">
+            {{ letter }}
+          </button>
+        }
+      }
+    </div>
+
+    <div class="word-search__actions">
+      <button class="btn btn-outline-secondary" type="button" (click)="newPuzzle()">New puzzle</button>
+      <button class="btn btn-outline-primary" type="button" [disabled]="gaveUp" (click)="giveUp()">Give up</button>
+    </div>
+
+    @if (revealedLabels.length > 0) {
+      <section class="word-search__answers" aria-live="polite" aria-labelledby="word-search-answers-title">
+        <h2 id="word-search-answers-title">The hidden labels</h2>
+        <ul>
+          @for (label of revealedLabels; track label) {
+            <li>{{ label }}</li>
+          }
+        </ul>
+      </section>
+    }
+  </section>
+</main>
