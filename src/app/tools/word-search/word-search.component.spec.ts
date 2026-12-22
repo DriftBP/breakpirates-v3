@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TranslateService } from '@ngx-translate/core';
 
 import { BreadcrumbService } from '../../shared/services/breadcrumb/breadcrumb.service';
+import { MockTranslateService } from '../../../test/services/mock.translate.service';
 import WordSearchComponent from './word-search.component';
 
 describe('WordSearchComponent', () => {
@@ -10,7 +12,10 @@ describe('WordSearchComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [WordSearchComponent],
-      providers: [{ provide: BreadcrumbService, useValue: { setBreadcrumb: vi.fn() } }]
+      providers: [
+        { provide: BreadcrumbService, useValue: { setBreadcrumb: vi.fn() } },
+        { provide: TranslateService, useClass: MockTranslateService }
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(WordSearchComponent);
@@ -20,7 +25,7 @@ describe('WordSearchComponent', () => {
 
   it('shows only the number of hidden labels, not their names', () => {
     const text = fixture.nativeElement.textContent as string;
-    expect(text).toContain(`${component.labelCount} hidden labels`);
+    expect(text).toContain('WORD_SEARCH.INTRO');
     expect(text).not.toMatch(/MOVINGSHADOW|REINFORCED|SUBURBANBASE/);
   });
 
@@ -28,7 +33,8 @@ describe('WordSearchComponent', () => {
     findAndSelectAWord(component);
 
     expect(component.foundCount).toBe(1);
-    expect(component.statusMessage).toContain(`1 of ${component.labelCount} found`);
+    expect(component.statusMessageKey).toBe('WORD_SEARCH.STATUS.FOUND');
+    expect(component.statusMessageParams).toEqual({ found: 1, count: component.labelCount });
   });
 
   it('fits all 15 selected labels into the unchanged 19-by-19 grid', () => {

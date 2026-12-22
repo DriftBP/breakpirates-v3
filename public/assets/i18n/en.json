@@ -137,7 +137,29 @@
     "DJ_NAME": "DJ name generator",
     "TECHNICS_LOOKUP": "Technics SL-1200 / SL-1210 lookup",
     "SOUNDBOARD": "Soundboard",
-    "MPC": "Sample station"
+    "MPC": "Sample station",
+    "WORD_SEARCH": "Hardcore & Jungle Label Word Search"
+  },
+  "WORD_SEARCH": {
+    "TITLE": "Hardcore & Jungle Label Word Search",
+    "INTRO": "Find {{ count }} hidden labels from the '90s. Labels may read in any direction; spaces are omitted.",
+    "GAME_ARIA": "Interactive word search",
+    "GRID_ARIA": "Letter grid",
+    "LETTER_ARIA": "Letter {{ letter }}, row {{ row }}, column {{ column }}",
+    "PROGRESS": "{{ found }} / {{ count }} found",
+    "NEW_PUZZLE": "New puzzle",
+    "GIVE_UP": "Give up",
+    "ANSWERS_TITLE": "The hidden labels",
+    "STATUS": {
+      "SELECT_START": "Select a letter, then select the end of a word in a straight line.",
+      "SELECT_END": "Now select the last letter of the word.",
+      "STRAIGHT_LINE": "Choose a straight line: horizontal, vertical, or diagonal.",
+      "NOT_FOUND": "That is not one of the hidden labels. Try another line.",
+      "ALREADY_FOUND": "You already found that one. Keep looking!",
+      "ALL_FOUND": "All {{ count }} labels found. Nice work!",
+      "FOUND": "Nice find! {{ found }} of {{ count }} found.",
+      "REVEALED": "Answers revealed. All {{ count }} labels are highlighted."
+    }
   },
   "BPM_COUNTER": {
     "TITLE": "BPM counter",

@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { BreadcrumbConfigItem } from '../../shared/breadcrumb/breadcrumb-config-item';
 import { toolsConfigInactive } from '../../shared/breadcrumb/breadcrumb-config';
@@ -55,19 +56,21 @@ const GRID_SIZE = 19;
 @Component({
   selector: 'bp-word-search',
   templateUrl: './word-search.component.html',
-  styleUrls: ['./word-search.component.scss']
+  styleUrls: ['./word-search.component.scss'],
+  imports: [TranslatePipe]
 })
 export default class WordSearchComponent implements OnInit {
   private readonly breadcrumbService = inject(BreadcrumbService);
   private readonly breadcrumbConfig: BreadcrumbConfigItem[] = [
     toolsConfigInactive,
-    { name: 'Hardcore & Jungle Label Word Search', isActive: true }
+    { name: 'WORD_SEARCH.TITLE', isActive: true }
   ];
 
   readonly labelCount = PUZZLE_LABEL_COUNT;
   grid: string[][] = [];
   foundCount = 0;
-  statusMessage = 'Select a letter, then select the end of a word in a straight line.';
+  statusMessageKey = 'WORD_SEARCH.STATUS.SELECT_START';
+  statusMessageParams: Record<string, string | number> = {};
   selectedPath: Coordinate[] = [];
   foundPaths: Coordinate[][] = [];
   revealedPaths: Coordinate[][] = [];
@@ -92,13 +95,13 @@ export default class WordSearchComponent implements OnInit {
     if (!this.selectedStart) {
       this.selectedStart = coordinate;
       this.selectedPath = [coordinate];
-      this.statusMessage = 'Now select the last letter of the word.';
+      this.setStatus('WORD_SEARCH.STATUS.SELECT_END');
       return;
     }
 
     const path = this.getStraightPath(this.selectedStart, coordinate);
     if (!path) {
-      this.statusMessage = 'Choose a straight line: horizontal, vertical, or diagonal.';
+      this.setStatus('WORD_SEARCH.STATUS.STRAIGHT_LINE');
       return;
     }
 
@@ -107,14 +110,14 @@ export default class WordSearchComponent implements OnInit {
     if (!label) {
       this.selectedStart = null;
       this.selectedPath = [];
-      this.statusMessage = 'That is not one of the hidden labels. Try another line.';
+      this.setStatus('WORD_SEARCH.STATUS.NOT_FOUND');
       return;
     }
 
     if (this.foundLabels.has(label)) {
       this.selectedStart = null;
       this.selectedPath = [];
-      this.statusMessage = 'You already found that one. Keep looking!';
+      this.setStatus('WORD_SEARCH.STATUS.ALREADY_FOUND');
       return;
     }
 
@@ -123,9 +126,10 @@ export default class WordSearchComponent implements OnInit {
     this.foundCount = this.foundLabels.size;
     this.selectedStart = null;
     this.selectedPath = [];
-    this.statusMessage = this.foundCount === this.labelCount
-      ? `All ${this.labelCount} labels found. Nice work!`
-      : `Nice find! ${this.foundCount} of ${this.labelCount} found.`;
+    this.setStatus(
+      this.foundCount === this.labelCount ? 'WORD_SEARCH.STATUS.ALL_FOUND' : 'WORD_SEARCH.STATUS.FOUND',
+      { found: this.foundCount, count: this.labelCount }
+    );
   }
 
   isSelected(row: number, column: number): boolean {
@@ -144,7 +148,7 @@ export default class WordSearchComponent implements OnInit {
     this.revealedLabels = [...this.activeLabels];
     this.selectedStart = null;
     this.selectedPath = [];
-    this.statusMessage = `Answers revealed. All ${this.labelCount} labels are highlighted.`;
+    this.setStatus('WORD_SEARCH.STATUS.REVEALED', { count: this.labelCount });
   }
 
   newPuzzle(): void {
@@ -157,7 +161,12 @@ export default class WordSearchComponent implements OnInit {
     this.gaveUp = false;
     this.selectedStart = null;
     this.selectedPath = [];
-    this.statusMessage = 'Select a letter, then select the end of a word in a straight line.';
+    this.setStatus('WORD_SEARCH.STATUS.SELECT_START');
+  }
+
+  private setStatus(key: string, params: Record<string, string | number> = {}): void {
+    this.statusMessageKey = key;
+    this.statusMessageParams = params;
   }
 
   private createGrid(): string[][] {

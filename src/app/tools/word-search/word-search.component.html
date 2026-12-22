@@ -1,23 +1,23 @@
 <main class="word-search">
   <header class="word-search__header">
-    <h1>Hardcore &amp; Jungle Label Word Search</h1>
-    <p>Find <strong>{{ labelCount }} hidden labels</strong> from the '90s. Labels may read in any direction; spaces are omitted.</p>
+    <h1>{{ 'WORD_SEARCH.TITLE' | translate }}</h1>
+    <p>{{ 'WORD_SEARCH.INTRO' | translate: { count: labelCount } }}</p>
   </header>
 
-  <section class="word-search__game" aria-label="Interactive word search">
+  <section class="word-search__game" [attr.aria-label]="'WORD_SEARCH.GAME_ARIA' | translate">
     <div class="word-search__progress" aria-live="polite">
-      <p class="word-search__count">{{ foundCount }} / {{ labelCount }} found</p>
-      <p class="word-search__status">{{ statusMessage }}</p>
+      <p class="word-search__count">{{ 'WORD_SEARCH.PROGRESS' | translate: { found: foundCount, count: labelCount } }}</p>
+      <p class="word-search__status">{{ statusMessageKey | translate: statusMessageParams }}</p>
     </div>
 
-    <div class="word-search__grid" role="group" aria-label="Letter grid">
+    <div class="word-search__grid" role="group" [attr.aria-label]="'WORD_SEARCH.GRID_ARIA' | translate">
       @for (row of grid; track $index; let rowIndex = $index) {
         @for (letter of row; track $index; let columnIndex = $index) {
           <button
             class="word-search__cell"
             [class.word-search__cell--selected]="isSelected(rowIndex, columnIndex)"
             [class.word-search__cell--found]="isFound(rowIndex, columnIndex)"
-            [attr.aria-label]="'Letter ' + letter + ', row ' + (rowIndex + 1) + ', column ' + (columnIndex + 1)"
+            [attr.aria-label]="'WORD_SEARCH.LETTER_ARIA' | translate: { letter, row: rowIndex + 1, column: columnIndex + 1 }"
             [attr.aria-pressed]="isSelected(rowIndex, columnIndex) || isFound(rowIndex, columnIndex)"
             type="button"
             (click)="selectLetter(rowIndex, columnIndex)">
@@ -28,13 +28,13 @@
     </div>
 
     <div class="word-search__actions">
-      <button class="btn btn-outline-secondary" type="button" (click)="newPuzzle()">New puzzle</button>
-      <button class="btn btn-outline-primary word-search__give-up" type="button" [disabled]="gaveUp" (click)="giveUp()">Give up</button>
+      <button class="btn btn-outline-secondary" type="button" (click)="newPuzzle()">{{ 'WORD_SEARCH.NEW_PUZZLE' | translate }}</button>
+      <button class="btn btn-outline-primary word-search__give-up" type="button" [disabled]="gaveUp" (click)="giveUp()">{{ 'WORD_SEARCH.GIVE_UP' | translate }}</button>
     </div>
 
     @if (revealedLabels.length > 0) {
       <section class="word-search__answers" aria-live="polite" aria-labelledby="word-search-answers-title">
-        <h2 id="word-search-answers-title">The hidden labels</h2>
+        <h2 id="word-search-answers-title">{{ 'WORD_SEARCH.ANSWERS_TITLE' | translate }}</h2>
         <ul>
           @for (label of revealedLabels; track label) {
             <li>{{ label }}</li>
