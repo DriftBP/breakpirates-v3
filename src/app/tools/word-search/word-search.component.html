@@ -1,0 +1,49 @@
+<main class="word-search">
+  <header class="word-search__header">
+    <h1>{{ 'WORD_SEARCH.TITLE' | translate }}</h1>
+    <p>{{ 'WORD_SEARCH.INTRO' | translate: { count: labelCount } }}</p>
+  </header>
+
+  <section class="word-search__game" [attr.aria-label]="'WORD_SEARCH.GAME_ARIA' | translate">
+    <div class="word-search__progress" aria-live="polite">
+      <p class="word-search__count">{{ 'WORD_SEARCH.PROGRESS' | translate: { found: foundCount, count: labelCount } }}</p>
+      <p class="word-search__timer">{{ 'WORD_SEARCH.TIMER' | translate: { time: formattedTime } }}</p>
+      <p class="word-search__status">{{ statusMessageKey | translate: statusMessageParams }}</p>
+    </div>
+
+    <div class="word-search__grid" role="group" [attr.aria-label]="'WORD_SEARCH.GRID_ARIA' | translate">
+      @for (row of grid; track $index; let rowIndex = $index) {
+        @for (letter of row; track $index; let columnIndex = $index) {
+          <button
+            class="word-search__cell"
+            [class.word-search__cell--selected]="isSelected(rowIndex, columnIndex)"
+            [class.word-search__cell--found]="isFound(rowIndex, columnIndex)"
+            [attr.aria-label]="'WORD_SEARCH.LETTER_ARIA' | translate: { letter, row: rowIndex + 1, column: columnIndex + 1 }"
+            [attr.aria-pressed]="isSelected(rowIndex, columnIndex) || isFound(rowIndex, columnIndex)"
+            type="button"
+            (click)="selectLetter(rowIndex, columnIndex)">
+            {{ letter }}
+          </button>
+        }
+      }
+    </div>
+
+    <section class="word-search__word-list" aria-labelledby="word-search-words-title">
+      <h2 id="word-search-words-title">{{ 'WORD_SEARCH.WORDS_TO_FIND' | translate }}</h2>
+      <ul>
+        @for (label of targetLabels; track label) {
+          <li
+            [class.word-search__word--found]="isLabelFound(label)"
+            [attr.aria-label]="(isLabelFound(label) ? 'WORD_SEARCH.LABEL_FOUND_ARIA' : 'WORD_SEARCH.LABEL_TO_FIND_ARIA') | translate: { label }">
+            {{ label }}
+          </li>
+        }
+      </ul>
+    </section>
+
+    <div class="word-search__actions">
+      <button class="btn btn-outline-secondary" type="button" (click)="newPuzzle()">{{ 'WORD_SEARCH.NEW_PUZZLE' | translate }}</button>
+      <button class="btn btn-outline-primary word-search__give-up" type="button" [disabled]="gaveUp" (click)="giveUp()">{{ 'WORD_SEARCH.GIVE_UP' | translate }}</button>
+    </div>
+  </section>
+</main>
