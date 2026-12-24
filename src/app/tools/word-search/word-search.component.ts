@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { BreadcrumbConfigItem } from '../../shared/breadcrumb/breadcrumb-config-item';
@@ -54,7 +54,7 @@ const GRID_SIZE = 19;
   styleUrls: ['./word-search.component.scss'],
   imports: [TranslatePipe]
 })
-export default class WordSearchComponent implements OnInit {
+export default class WordSearchComponent implements OnDestroy, OnInit {
   private readonly breadcrumbService = inject(BreadcrumbService);
   private readonly breadcrumbConfig: BreadcrumbConfigItem[] = [
     toolsConfigInactive,
@@ -64,6 +64,7 @@ export default class WordSearchComponent implements OnInit {
   readonly labelCount = PUZZLE_LABEL_COUNT;
   grid: string[][] = [];
   foundCount = 0;
+  readonly elapsedSeconds = signal(0);
   statusMessageKey = 'WORD_SEARCH.STATUS.SELECT_START';
   statusMessageParams: Record<string, string | number> = {};
   selectedPath: Coordinate[] = [];
@@ -75,6 +76,22 @@ export default class WordSearchComponent implements OnInit {
   private placedPaths: Coordinate[][] = [];
   private selectedStart: Coordinate | null = null;
   private readonly foundLabels = new Set<string>();
+  private timerInterval: ReturnType<typeof setInterval> | null = null;
+  private timerStartedAt = 0;
+
+  get targetLabels(): string[] {
+    return this.activeLabels;
+  }
+
+  get formattedTime(): string {
+    const minutes = Math.floor(this.elapsedSeconds() / 60).toString().padStart(2, '0');
+    const seconds = (this.elapsedSeconds() % 60).toString().padStart(2, '0');
+    return `${minutes}:${seconds}`;
+  }
+
+  isLabelFound(label: string): boolean {
+    return this.foundLabels.has(label);
+  }
 
   ngOnInit(): void {
     this.breadcrumbService.setBreadcrumb(this.breadcrumbConfig);
@@ -121,6 +138,9 @@ export default class WordSearchComponent implements OnInit {
     this.foundCount = this.foundLabels.size;
     this.selectedStart = null;
     this.selectedPath = [];
+    if (this.foundCount === this.labelCount) {
+      this.stopTimer();
+    }
     this.setStatus(
       this.foundCount === this.labelCount ? 'WORD_SEARCH.STATUS.ALL_FOUND' : 'WORD_SEARCH.STATUS.FOUND',
       { found: this.foundCount, count: this.labelCount }
@@ -139,6 +159,7 @@ export default class WordSearchComponent implements OnInit {
 
   giveUp(): void {
     this.gaveUp = true;
+    this.stopTimer();
     this.revealedPaths = this.placedPaths.map(path => [...path]);
     this.revealedLabels = [...this.activeLabels];
     this.selectedStart = null;
@@ -156,7 +177,33 @@ export default class WordSearchComponent implements OnInit {
     this.gaveUp = false;
     this.selectedStart = null;
     this.selectedPath = [];
+    this.startTimer();
     this.setStatus('WORD_SEARCH.STATUS.SELECT_START');
+  }
+
+  ngOnDestroy(): void {
+    this.clearTimer();
+  }
+
+  private startTimer(): void {
+    this.clearTimer();
+    this.elapsedSeconds.set(0);
+    this.timerStartedAt = Date.now();
+    this.timerInterval = setInterval(() => {
+      this.elapsedSeconds.set(Math.floor((Date.now() - this.timerStartedAt) / 1000));
+    }, 1000);
+  }
+
+  private stopTimer(): void {
+    this.elapsedSeconds.set(Math.floor((Date.now() - this.timerStartedAt) / 1000));
+    this.clearTimer();
+  }
+
+  private clearTimer(): void {
+    if (this.timerInterval !== null) {
+      clearInterval(this.timerInterval);
+      this.timerInterval = null;
+    }
   }
 
   private setStatus(key: string, params: Record<string, string | number> = {}): void {

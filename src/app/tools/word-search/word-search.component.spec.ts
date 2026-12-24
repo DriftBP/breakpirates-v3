@@ -23,10 +23,18 @@ describe('WordSearchComponent', () => {
     fixture.detectChanges();
   });
 
-  it('shows only the number of hidden labels, not their names', () => {
+  it('shows the labels to find and crosses off a label when found', () => {
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('WORD_SEARCH.INTRO');
-    expect(text).not.toMatch(/MOVINGSHADOW|REINFORCED|SUBURBANBASE/);
+    expect(component.targetLabels.every(label => text.includes(label))).toBe(true);
+
+    findAndSelectAWord(component, (row, column) => {
+      const cell = fixture.nativeElement.querySelectorAll('.word-search__cell')[row * 19 + column] as HTMLButtonElement;
+      cell.click();
+    });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelectorAll('.word-search__word--found').length).toBe(1);
   });
 
   it('marks a found label when its first and last letters are selected', () => {
@@ -48,7 +56,7 @@ describe('WordSearchComponent', () => {
 
   it('reveals every answer and highlights the words only after giving up', () => {
     const activeLabels = [...(component as unknown as { activeLabels: string[] }).activeLabels];
-    expect(fixture.nativeElement.textContent).not.toContain(activeLabels[0]);
+    expect(activeLabels.every(label => (fixture.nativeElement.textContent as string).includes(label))).toBe(true);
 
     fixture.nativeElement.querySelector('.word-search__give-up').click();
     fixture.detectChanges();
@@ -76,9 +84,30 @@ describe('WordSearchComponent', () => {
     expect(component.gaveUp).toBe(false);
     expect((component as unknown as { activeLabels: string[] }).activeLabels).not.toEqual(firstPuzzleLabels);
   });
+
+  it('updates the elapsed timer and resets it for a new puzzle', () => {
+    component.ngOnDestroy();
+    vi.useFakeTimers();
+    try {
+      component.newPuzzle();
+      vi.advanceTimersByTime(6500);
+
+      expect(component.formattedTime).toBe('00:06');
+      expect(fixture.nativeElement.querySelector('.word-search__timer').textContent).toBe('WORD_SEARCH.TIMER');
+
+      component.newPuzzle();
+      expect(component.formattedTime).toBe('00:00');
+    } finally {
+      component.ngOnDestroy();
+      vi.useRealTimers();
+    }
+  });
 });
 
-function findAndSelectAWord(component: WordSearchComponent): void {
+function findAndSelectAWord(
+  component: WordSearchComponent,
+  selectLetter: (row: number, column: number) => void = (row, column) => component.selectLetter(row, column)
+): void {
   const grid = component.grid;
   const directions: [number, number][] = [
     [-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]
@@ -94,8 +123,8 @@ function findAndSelectAWord(component: WordSearchComponent): void {
             break;
           }
 
-          component.selectLetter(row, column);
-          component.selectLetter(endRow, endColumn);
+          selectLetter(row, column);
+          selectLetter(endRow, endColumn);
           if (component.foundCount > 0) {
             return;
           }

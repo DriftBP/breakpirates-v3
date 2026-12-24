@@ -22,6 +22,12 @@
   font-weight: 700;
 }
 
+.word-search__timer {
+  margin-bottom: 0.25rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
 .word-search__status {
   min-height: 1.5rem;
   margin-bottom: 0;
@@ -73,11 +79,16 @@
   margin-top: 1rem;
 }
 
-.word-search__answers {
+.word-search__word-list {
   margin-top: 1.5rem;
 }
 
-.word-search__answers ul {
+.word-search__word-list ul {
   columns: 2;
   padding-left: 1.25rem;
+}
+
+.word-search__word--found {
+  color: var(--color-link);
+  text-decoration: line-through;
 }
